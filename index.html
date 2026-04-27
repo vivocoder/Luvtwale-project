@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixio - Fashion Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/tailwindcss@^3/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header" id="header">
+        <div class="main-bar">
+            <a href="#" class="logo">Luvt<span>ale</span></a>
+            <nav class="nav-desktop">
+                <a href="#" class="active">Home</a>
+                <a href="#categories">Shop</a>
+                <a href="#trending">Trending</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="icon-btn" onclick="openSearch()" title="Search" style="display:none" id="srch-btn-desk">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </div>
+                <div class="icon-btn" onclick="openSearch()" title="Search">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </div>
+                <div class="icon-btn" title="Wishlist">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                </div>
+                <div class="icon-btn" onclick="openCart()" title="Cart" style="position:relative">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-badge" id="cart-count">3</span>
+                </div>
+                <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="#" onclick="toggleMenu()">Home</a>
+        <a href="#categories" onclick="toggleMenu()">Shop</a>
+        <a href="#trending" onclick="toggleMenu()">Trending</a>
+        <a href="#about" onclick="toggleMenu()">About</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+        <div class="mobile-nav-actions">
+            <a href="#" class="btn btn-outline" onclick="openCart();toggleMenu()">🛒 Cart (3)</a>
+            <a href="#" class="btn btn-primary">Sign In</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-tag">
+                    <svg viewBox="0 0 12 12">
+                        <path d="M6 0l1.5 4.5H12L8.25 7.5l1.5 4.5L6 9.75 2.25 12l1.5-4.5L0 4.5h4.5L6 0z" />
+                    </svg>
+                    New Collection 2026
+                </div>
+                <h1>
+                    Your Ultimate
+                    <span class="icons-heros">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 68 68" fill="none">
+                            <path
+                                d="M34 0L43.6167 24.3833L68 34L43.6167 43.6167L34 68L24.3833 43.6167L0 34L24.3833 24.3833L34 0Z"
+                                fill="var(--primary)" />
+                        </svg>
+                        Online Store
+                    </span>
+                    for All Your Needs
+                </h1>
+                <p>Discover fashion that speaks to you. Free shipping on orders over $99 with no code needed.</p>
+                <div class="hero-btns">
+
+                    <a href="#trending" class="btn btn-primary">Shop Now →</a>
+                    <a href="#categories" class="btn btn-outline">VIEW DETAILS</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-num">6.3k+</span><span class="stat-label">Happy Customers</span>
+                    </div>
+                    <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Products</span></div>
+                    <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Brands</span></div>
+                </div>
+            </div>
+            <div class="hero-image-wrap">
+
+                <div class="hero-banner">
+                    <div class="hero-content t1">
+                        <img src="assets/images/blue_1/product_1.png" alt="">
+                        <div class="hero-title">Summer Collection</div>
+                        <div class="hero-subtitle">Explore 200+ styles</div>
+                    </div>
+                    <div class="hero-badge">Get 20% Off</div>
+                </div>
+
+                <div class="hero-float-card">
+                    <div class="float-icon">👜</div>
+                    <div>
+                        <h6>Cozy Cardigan</h6>
+                        <p>$80.00</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--Featured Section Start-->
+
+    <section id="categories featured-sec">
+        <div class="category-section">
+            <div class="container">
+                <div class="category-grid">
+
+                    <!-- Item -->
+                    <div class="category-item">
+                        <a href="#">
+                            <img src="https://picsum.photos/id/20/600/800" class="img right-radius">
+                            <span class="label left">Jacket</span>
+                        </a>
+                    </div>
+
+                    <div class="category-item">
+                        <a href="#">
+                            <img src="https://picsum.photos/id/26/600/800" class="img left-radius">
+                            <span class="label left">Jeans</span>
+                        </a>
+                    </div>
+
+                    <div class="category-item">
+                        <a href="#">
+                            <img src="https://picsum.photos/id/133/600/800" class="img right-radius">
+                            <span class="label left">Shirts</span>
+                        </a>
+                    </div>
+
+                    <div class="category-item">
+                        <a href="#">
+                            <img src="https://picsum.photos/id/204/600/800" class="img left-radius">
+                            <span class="label right">Shorts</span>
+                        </a>
+                    </div>
+
+                    <div class="category-item">
+                        <a href="#">
+                            <img src="https://picsum.photos/id/215/600/800" class="img left-radius">
+                            <span class="label right">T-Shirt</span>
+                        </a>
+                    </div>
+
+                    <div class="category-item">
+                        <a href="#">
+                            <img src="https://picsum.photos/id/108/600/800" class="img left-radius">
+                            <span class="label right">Blazer</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!--Featured Section End-->
+
+
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+        <div class="marquee-track" id="marquee">
+            <span class="marquee-item">Jacket</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Jeans</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Shirts</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Shorts</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">T-Shirt</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Blazer</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Dresses</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Jacket</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Jeans</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Shirts</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Shorts</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">T-Shirt</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Blazer</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Dresses</span><span class="marquee-sep">✦</span>
+        </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section id="categories">
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Shop by Category</h2>
+                    <p class="section-sub">Find exactly what you're looking for</p>
+                </div>
+                <a href="#" class="btn btn-outline" style="flex-shrink:0">View All</a>
+            </div>
+            <div class="categories-grid">
+                <div class="cat-card" style="grid-row:span 2">
+                    <div
+                        style="background:linear-gradient(160deg,#e8d5b7,#c9a87c);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:100px">
+                        🧥</div>
+                    <div class="cat-card-overlay"></div>
+                    <div class="cat-card-label">Jackets<br><span class="cat-card-count">32 Items</span></div>
+                    <span class="cat-card-tag">New</span>
+                </div>
+                <div class="cat-card">
+                    <div
+                        style="background:linear-gradient(160deg,#b7d4e8,#7ca8c9);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px">
+                        👖</div>
+                    <div class="cat-card-overlay"></div>
+                    <div class="cat-card-label">Jeans<br><span class="cat-card-count">48 Items</span></div>
+                </div>
+                <div class="cat-card">
+                    <div
+                        style="background:linear-gradient(160deg,#d4b7e8,#a87cc9);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px">
+                        👗</div>
+                    <div class="cat-card-overlay"></div>
+                    <div class="cat-card-label">Dresses<br><span class="cat-card-count">61 Items</span></div>
+                    <span class="cat-card-tag">Hot</span>
+                </div>
+                <div class="cat-card">
+                    <div
+                        style="background:linear-gradient(160deg,#b7e8c9,#7cc994);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px">
+                        👕</div>
+                    <div class="cat-card-overlay"></div>
+                    <div class="cat-card-label">T-Shirts<br><span class="cat-card-count">95 Items</span></div>
+                </div>
+                <div class="cat-card">
+                    <div
+                        style="background:linear-gradient(160deg,#e8e0b7,#c9b97c);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px">
+                        🧣</div>
+                    <div class="cat-card-overlay"></div>
+                    <div class="cat-card-label">Accessories<br><span class="cat-card-count">27 Items</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TRENDING PRODUCTS -->
+    <section class="products-section" id="trending">
+        <div class="products-inner">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Trending Now</h2>
+                    <p class="section-sub">Discover what's popular this season</p>
+                </div>
+                <a href="#" class="btn btn-primary" style="flex-shrink:0">View All</a>
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="dresses">Dresses</button>
+                <button class="filter-tab" data-filter="tops">Tops</button>
+                <button class="filter-tab" data-filter="outerwear">Outerwear</button>
+                <button class="filter-tab" data-filter="jackets">Jackets</button>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNERS -->
+    <div class="promo-section">
+        <div class="promo-inner">
+            <div class="promo-grid">
+                <div class="promo-card promo-card-1">
+                    <div class="promo-discount">30%<span>OFF</span></div>
+                    <h3>Summer Sale</h3>
+                    <p>Limited time offer on selected items from our new collection</p>
+                    <a href="#" class="btn btn-primary" style="width:fit-content">Shop Sale →</a>
+                </div>
+                <div class="promo-card promo-card-2">
+                    <h3 style="color:#fff">New Arrivals</h3>
+                    <p style="color:rgba(255,255,255,.7)">Fresh styles dropping every week. Be the first to shop the
+                        latest trends.</p>
+                    <a href="#" class="btn"
+                        style="background:#fff;color:#000;border-color:#fff;width:fit-content">Explore Now →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="features-section" id="about">
+        <div class="features-inner">
+            <div style="text-align:center;margin-bottom:40px">
+                <h2 class="section-title">Why Shop With Us</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h5>Free Shipping</h5>
+                    <p>Free delivery on all orders over $99 with no code required</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h5>Easy Returns</h5>
+                    <p>30-day hassle-free returns on all items, no questions asked</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h5>Secure Payment</h5>
+                    <p>256-bit SSL encryption keeps your payment info safe always</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h5>24/7 Support</h5>
+                    <p>Our team is here to help you any time, day or night</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <div class="testimonials">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">What Customers Say</h2>
+                <p class="section-sub">Real reviews from real shoppers</p>
+            </div>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="t-stars">★★★★★</div>
+                <p class="t-text">"Absolutely love the quality! The Cozy Knit Cardigan is so soft and the fit is
+                    perfect. Will definitely be ordering more."</p>
+                <div class="t-author">
+                    <div
+                        style="width:44px;height:44px;border-radius:50%;background:#FEEB9D;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">
+                        👩</div>
+                    <div>
+                        <div class="t-name">Sarah M.</div>
+                        <div class="t-role">Verified Buyer</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="t-stars">★★★★★</div>
+                <p class="t-text">"Fast shipping and beautiful packaging. The Athletic Mesh Leggings are exactly as
+                    described — super comfortable!"</p>
+                <div class="t-author">
+                    <div
+                        style="width:44px;height:44px;border-radius:50%;background:#e8d5ff;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">
+                        👨</div>
+                    <div>
+                        <div class="t-name">James K.</div>
+                        <div class="t-role">Verified Buyer</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="t-stars">★★★★☆</div>
+                <p class="t-text">"Great selection and the customer service was incredibly helpful when I needed to
+                    exchange sizes. 10/10 would recommend."</p>
+                <div class="t-author">
+                    <div
+                        style="width:44px;height:44px;border-radius:50%;background:#d5ffe8;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">
+                        👩</div>
+                    <div>
+                        <div class="t-name">Emily R.</div>
+                        <div class="t-role">Verified Buyer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter" id="contact">
+        <div class="newsletter-inner">
+            <h2>Stay in the Loop</h2>
+            <p>Subscribe for exclusive offers, new arrivals, and style tips delivered straight to your inbox.</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo">Pix<span style="color:var(--primary)">io</span></span>
+                    <p>Elevate your style with our curated collection of fashion-forward clothing and accessories.</p>
+                    <div class="footer-social">
+                        <div class="social-btn">f</div>
+                        <div class="social-btn">in</div>
+                        <div class="social-btn">tw</div>
+                        <div class="social-btn">ig</div>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <ul>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Dresses</a></li>
+                        <li><a href="#">Jackets</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#">Sale</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Help</h5>
+                    <ul>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Pixio Fashion. All rights reserved.</p>
+                <div class="footer-payment">
+                    <span class="payment-badge">VISA</span>
+                    <span class="payment-badge">MC</span>
+                    <span class="payment-badge">AMEX</span>
+                    <span class="payment-badge">PayPal</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+
+        <div class="cart-header">
+            <h4>Shopping Cart <span style="font-size:14px;color:var(--body);font-weight:400">(3 items)</span></h4>
+            <div class="close-btn" onclick="closeCart()">✕</div>
+        </div>
+
+        <!-- <div class="cart-items">
+            <div class="cart-item">
+                <div
+                    style="width:72px;height:80px;border-radius:10px;background:#FEEB9D;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0">
+                    👗</div>
+                <div class="cart-item-info">
+                    <div class="cart-item-name">Sophisticated Swagger Suit</div>
+                    <div class="cart-item-price">$50.00</div>
+                    <div class="cart-item-qty">
+                        <div class="qty-btn">−</div>
+                        <span class="qty-num">1</span>
+                        <div class="qty-btn">+</div>
+                    </div>
+                </div>
+                <span class="remove-item" onclick="this.closest('.cart-item').style.display='none'">✕</span>
+            </div>
+            <div class="cart-item">
+                <div
+                    style="width:72px;height:80px;border-radius:10px;background:#e8d5ff;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0">
+                    🧥</div>
+                <div class="cart-item-info">
+                    <div class="cart-item-name">Cozy Knit Cardigan Sweater</div>
+                    <div class="cart-item-price">$40.00</div>
+                    <div class="cart-item-qty">
+                        <div class="qty-btn">−</div>
+                        <span class="qty-num">1</span>
+                        <div class="qty-btn">+</div>
+                    </div>
+                </div>
+                <span class="remove-item" onclick="this.closest('.cart-item').style.display='none'">✕</span>
+            </div>
+            <div class="cart-item">
+                <div
+                    style="width:72px;height:80px;border-radius:10px;background:#d5ffe8;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0">
+                    👖</div>
+                <div class="cart-item-info">
+                    <div class="cart-item-name">Athletic Mesh Sports Leggings</div>
+                    <div class="cart-item-price">$65.00</div>
+                    <div class="cart-item-qty">
+                        <div class="qty-btn">−</div>
+                        <span class="qty-num">1</span>
+                        <div class="qty-btn">+</div>
+                    </div>
+                </div>
+                <span class="remove-item" onclick="this.closest('.cart-item').style.display='none'">✕</span>
+            </div>
+        </div> -->
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span>$155.00</span>
+            </div>
+            <p style="font-size:12px;color:var(--body);text-align:center;margin-bottom:12px">🎉 You qualify for free
+                shipping!</p>
+            <a href="#" class="btn btn-primary"
+                style="width:100%;justify-content:center;display:flex;margin-bottom:8px">Checkout →</a>
+            <button class="btn btn-secondary" style="width:100%;justify-content:center" onclick="closeCart()">Continue
+                Shopping</button>
+        </div>
+    </div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-box" id="modal-box">
+            <div class="modal-close" onclick="closeModal()">✕</div>
+            <div style="background:linear-gradient(135deg,#FEEB9D,#f4d06f);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:100px;min-height:300px"
+                id="modal-img-wrap">👗</div>
+            <div class="modal-info">
+                <span
+                    style="display:inline-block;background:var(--light-dark);color:var(--title);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:12px">SALE
+                    20% OFF</span>
+                <h3 id="modal-name">Cozy Knit Cardigan Sweater</h3>
+                <div class="modal-price" id="modal-price">$80.00</div>
+                <div style="display:flex;align-items:center;gap:4px;margin-bottom:16px">
+                    <span style="color:#f59e0b">★★★★</span><span style="color:#ddd">★</span>
+                    <span style="font-size:13px;color:var(--body);margin-left:4px">4.7 (128 reviews)</span>
+                </div>
+                <p id="modal-desc">Premium quality knitwear with a relaxed fit. Perfect for casual days and layering
+                    over any outfit. Made from soft, breathable material.</p>
+                <div class="size-label">Select Size</div>
+                <div class="size-options">
+                    <div class="size-opt">XS</div>
+                    <div class="size-opt active">S</div>
+                    <div class="size-opt">M</div>
+                    <div class="size-opt">L</div>
+                    <div class="size-opt">XL</div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="addToCartFromModal()">Add to Cart</button>
+                    <button class="btn btn-outline" style="flex:0;padding:14px">♥</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-inner">
+            <div class="search-input-wrap">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" placeholder="Search for products..." id="search-input"
+                    oninput="handleSearch(this.value)">
+                <span class="search-close" onclick="closeSearch()">✕</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <span style="font-size:14px;color:var(--body)">Quick search:</span>
+                <a href="#" style="font-size:14px;color:var(--primary)">Dresses</a>
+                <a href="#" style="font-size:14px;color:var(--primary)">Jackets</a>
+                <a href="#" style="font-size:14px;color:var(--primary)">Jeans</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scroll-top" onclick="scrollToTop()">↑</div>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
